@@ -1,0 +1,14 @@
+---
+# tasks file for test1
+- name: Install the dos2unix command
+  ansible.builtin.dnf:
+    name: dos2unix
+    state: present
+    update_cache: yes
+- name: Copy the file into target hosts
+  ansible.builtin.copy:
+    src: files/test2.yaml
+    dest: test
+    owner: ansibleuser
+    group: ansibleuser
+    mode: '0644'
